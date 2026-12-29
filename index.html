@@ -12,73 +12,48 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Sắc Tốc — game đua xe đổi màu</title>
-<meta name="claude:search" content="Game đua xe ô tô arcade góc nhìn 3D giả lập, chơi ngay trên trình duyệt. Người chơi đổi màu xe để lao qua cổng cùng màu, drift để nạp nitro, vượt sát xe khác và đua với bóng ma của chính mình ở vòng trước. Đường đua đổi cảnh từ hoàng hôn sang đêm neon rồi bình minh, có nút cảm ứng cho điện thoại. Giống các game đua xe kiểu OutRun, Mario Kart, Burnout.">
+<meta name="claude:search" content="Game đua xe ô tô arcade góc nhìn 3D giả lập, chơi ngay trên trình duyệt. Người chơi đổi màu xe để lao qua cổng cùng màu, drift để nạp nitro, vượt sát xe khác và đua với bóng ma của chính mình ở vòng trước. Mở ra là màn hình game toàn màn hình với menu chính gồm Bắt đầu đua, Hướng dẫn, Cài đặt và kỷ lục; đường đua đổi cảnh từ hoàng hôn sang đêm neon rồi bình minh, có nút cảm ứng cho điện thoại. Giống các game đua xe kiểu OutRun, Mario Kart, Burnout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d0920;--bg2:#160f33;--ink:#f3efff;--mut:#b3aad6;--r:#ff3b5c;--b:#2ec5ff;--y:#ffd23f;--acc:#ff2bd6}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
 h1,h2,h3{font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;line-height:1.05;margin:0;font-weight:700}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="play">
 
 <style>
-header{padding:22px 0 14px;background:linear-gradient(180deg,#1d0f45,var(--bg))}
-header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
-header h1{font-size:clamp(34px,6vw,52px)}
-header h1 span{background:linear-gradient(90deg,var(--r),var(--y) 50%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
-.dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
-</style>
-<header><div class="wrap">
-  <div><h1>Sắc Tốc <span>Chroma Drift</span></h1>
-  <p>Game đua xe đổi màu: đổi màu xe cho khớp cổng, drift để nạp nitro, vượt sát xe khác và đánh bại bóng ma của chính bạn.</p></div>
-  <div class="dots" aria-hidden="true"><i style="background:var(--r)"></i><i style="background:var(--b)"></i><i style="background:var(--y)"></i></div>
-</div></header>
-
-<style>
-.game{padding:6px 0 18px}
-#stage{position:relative;container-type:inline-size;width:100%;aspect-ratio:16/9;max-height:78vh;margin:0 auto;border-radius:14px;overflow:hidden;background:#05030f;box-shadow:0 0 0 2px #2a1d5c,0 20px 60px -20px #ff2bd655;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:fixed;inset:0;width:100%;height:100%;height:100dvh;container-type:inline-size;overflow:hidden;background:#05030f;user-select:none;-webkit-user-select:none;touch-action:none}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;display:flex;flex-direction:column;gap:2px;font-family:'Chakra Petch',sans-serif;text-shadow:0 2px 6px #000a;pointer-events:none;font-size:max(12px,1.6cqw);line-height:1.15}
-.hud b{font-size:max(15px,2.6cqw)}
-.tl{top:2.2cqw;left:2.2cqw}.tr{top:2.2cqw;right:2.2cqw;text-align:right;align-items:end}
-.bl{bottom:2.2cqw;left:2.2cqw;flex-direction:row;align-items:baseline;gap:6px}
-.bl b{font-size:max(26px,6cqw);line-height:1}
-.br{bottom:2.2cqw;right:2.2cqw;width:max(120px,22cqw);gap:6px}
-.bar{height:max(7px,1cqw);border-radius:9px;background:#ffffff26;overflow:hidden}
+.hud{position:absolute;display:flex;flex-direction:column;gap:2px;font-family:'Chakra Petch',sans-serif;text-shadow:0 2px 6px #000a;pointer-events:none;font-size:max(12px,1.5cqw);line-height:1.15}
+.hud b{font-size:max(15px,2.4cqw)}
+.tl{top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+.tr{top:max(12px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));text-align:right;align-items:end}
+.bl{bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));flex-direction:row;align-items:baseline;gap:6px}
+.bl b{font-size:max(26px,5cqw);line-height:1}
+.br{bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));width:max(120px,20cqw);gap:6px}
+.bar{height:max(7px,.9cqw);border-radius:9px;background:#ffffff26;overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:9px}
 #nBar{background:linear-gradient(90deg,#20e3ff,#ff2bd6)}
 #dBar{background:#fff}
 .chip{display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.chip i{width:max(16px,2.4cqw);height:max(16px,2.4cqw);border-radius:50%;box-shadow:0 0 14px currentColor}
+.chip i{width:max(16px,2.2cqw);height:max(16px,2.2cqw);border-radius:50%;box-shadow:0 0 14px currentColor}
 #hCombo{color:var(--y)}#hGhost{color:#bfe9ff}
 #msgs{position:absolute;left:0;right:0;top:24%;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
-.fl{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:max(16px,3cqw);padding:2px 14px;border-radius:8px;background:#0008;animation:fl 1.2s ease-out forwards}
+.fl{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:max(16px,2.8cqw);padding:2px 14px;border-radius:8px;background:#0008;animation:fl 1.2s ease-out forwards}
 .fl.bad{color:#ff6b81}.fl.good{color:#7dffb2}
 @keyframes fl{0%{opacity:0;transform:translateY(12px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
 #count{position:absolute;inset:0;display:grid;place-items:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:14cqw;color:#fff;text-shadow:0 0 30px var(--acc);pointer-events:none}
-.ov{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at center,#0d0920cc,#0d0920f2);padding:3cqw;text-align:center}
-.ov.on{display:grid}
-.ov h2{font-size:max(28px,6.5cqw)}
-.ov p{margin:.6em auto;max-width:58ch;color:var(--mut);font-size:max(13px,1.7cqw)}
-.rules{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:1.4cqw 0;font-size:max(12px,1.5cqw)}
-.rules span{display:flex;align-items:center;gap:6px}
-.rules i{width:10px;height:10px;border-radius:50%}
-.go{background:linear-gradient(90deg,var(--r),var(--acc));color:#fff;border:0;border-radius:999px;padding:12px 30px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:max(16px,2cqw);min-height:44px;box-shadow:0 8px 30px -8px var(--acc)}
-.go.alt{background:#ffffff1f;box-shadow:none}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:1.6cqw auto;max-width:640px}
-.stats div{background:#ffffff12;border-radius:10px;padding:8px}
-.stats b{display:block;font-family:'Chakra Petch',sans-serif;font-size:max(18px,2.8cqw)}
-.stats small{color:var(--mut)}
-#mute{position:absolute;top:50%;right:1cqw;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:18px}
-#pz{position:absolute;top:50%;left:1cqw;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-weight:700}
+.rb{position:absolute;top:max(12px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:17px;font-weight:700}
+#pz{left:calc(50% - 50px)}#mute{left:calc(50% + 6px)}
+@media (max-aspect-ratio:4/5){#pz,#mute{top:50%}#pz{left:max(10px,env(safe-area-inset-left))}#mute{left:auto;right:max(10px,env(safe-area-inset-right))}}
+</style>
+<style>
 #pad{display:none;position:absolute;left:0;right:0;bottom:0;justify-content:space-between;align-items:flex-end;padding:0 max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none}
 #pad .g{display:flex;flex-direction:column;gap:10px;pointer-events:auto}
 #pad .rt{align-items:flex-end}
@@ -90,24 +65,71 @@ header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
 #pad .on{background:#ffffff66}
 #pad .c{width:48px;height:48px;box-shadow:inset 0 0 0 3px #0005}
 #pad .c.sel{box-shadow:0 0 0 3px #fff,0 0 18px currentColor}
-@media (pointer:coarse){body.play #pad{display:flex}#stage{aspect-ratio:4/5;max-height:72vh}.rules .k{display:none}}
-@media (pointer:fine),(hover:hover) and (pointer:fine){.rules .t{display:none}}
-.rules .t{display:none}@media (pointer:coarse){.rules .t{display:flex}}
-body.play{overflow:hidden}
-body.play header,body.play .info,body.play footer{display:none}
-body.play .game{padding:0}body.play .game .wrap{padding:0;max-width:none}
-body.play #stage{position:fixed;inset:0;width:100%;height:100%;height:100dvh;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:none;z-index:10}
-body.play .tl{top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left))}
-body.play .tr{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
-body.play .bl{bottom:auto;left:auto;top:calc(max(10px,env(safe-area-inset-top)) + 86px);right:max(12px,env(safe-area-inset-right))}
-body.play .br{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 90px);left:max(12px,env(safe-area-inset-left));width:130px}
-@media (min-aspect-ratio:4/5){body.play #pz,body.play #mute{top:max(10px,env(safe-area-inset-top));transform:none}
-body.play #pz{left:calc(50% - 50px)}body.play #mute{right:auto;left:calc(50% + 6px)}}
-@media (max-height:500px){body.play #hBest,body.play #hScene{display:none}body.play .br{top:calc(max(10px,env(safe-area-inset-top)) + 52px);width:120px}body.play .bl{top:calc(max(10px,env(safe-area-inset-top)) + 58px)}}
-body.play .ov{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-@container (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ov p{display:none}.ov p.keep{display:block}}
+body.swap #pad{flex-direction:row-reverse}body.swap #pad .rt{align-items:flex-start}body.swap #pad .lf{align-items:flex-end}body.swap #pad .sm{align-self:flex-end}
+@media (pointer:coarse){#pad{display:flex}
+ .bl{bottom:auto;left:auto;top:calc(max(12px,env(safe-area-inset-top)) + 86px);right:max(14px,env(safe-area-inset-right))}
+ .br{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 90px);left:max(14px,env(safe-area-inset-left));width:130px}}
+@media (pointer:coarse) and (max-height:500px){#hBest,#hScene{display:none}.br{top:calc(max(12px,env(safe-area-inset-top)) + 52px);width:120px}.bl{top:calc(max(12px,env(safe-area-inset-top)) + 58px)}}
 </style>
-<section class="game"><div class="wrap">
+<style>
+.ov{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(ellipse at center,#0d0920b8,#0d0920f2);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center;overflow:auto}
+.ov.on{display:grid}
+.ov h2{font-size:max(28px,5.5cqw)}
+.ov p{margin:.6em auto;max-width:56ch;color:var(--mut);font-size:max(14px,1.5cqw)}
+.go{background:linear-gradient(90deg,var(--r),var(--acc));color:#fff;border:0;border-radius:999px;padding:12px 30px;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;min-height:50px;box-shadow:0 8px 30px -8px var(--acc)}
+.go.alt,.mi{background:#ffffff17;box-shadow:none}
+.mi{color:#fff;border:0;border-radius:999px;min-height:48px;padding:10px 24px;font:700 17px 'Chakra Petch',sans-serif}
+.mi:hover,.go.alt:hover{background:#ffffff2a}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.logo h1{font-size:max(46px,9cqw)}
+.logo span{display:block;font:700 max(18px,2.6cqw)/1.1 'Chakra Petch',sans-serif;background:linear-gradient(90deg,var(--r),var(--y) 50%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mlist{display:flex;flex-direction:column;gap:10px;width:min(320px,100%);margin:18px auto 16px}
+.rec,.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 auto;max-width:520px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px;margin:14px auto}
+.rec div,.stats div{background:#ffffff12;border-radius:10px;padding:8px}
+.rec b,.stats b{display:block;font-family:'Chakra Petch',sans-serif;font-size:max(18px,2.4cqw)}
+.rec small,.stats small{color:var(--mut);font-size:13px}
+@container (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.panel{width:min(860px,100%);max-height:100%;display:flex;flex-direction:column;background:#150e33f5;border-radius:18px;text-align:left;overflow:hidden;box-shadow:0 0 0 1px #ffffff1a,0 30px 80px -20px #000}
+.panel.narrow{width:min(520px,100%)}
+.ph{display:flex;align-items:center;gap:12px;padding:12px 14px 0}
+.ph h2{font-size:26px}
+.back{background:#ffffff17;color:#fff;border:0;border-radius:999px;min-height:44px;padding:0 16px;font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 14px 0;border-bottom:1px solid #ffffff1a;flex:none}
+.tab{flex:none;background:none;border:0;color:var(--mut);padding:10px 12px;min-height:44px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+.tab.on{color:#fff;border-color:var(--acc)}
+.pb{overflow:auto;padding:18px 20px 24px}
+.tp{display:none}.tp.on{display:block}
+.ov .panel p{display:block;margin:0 0 14px;max-width:none;font-size:15.5px;color:var(--ink)}
+.ov .panel p.lead{color:var(--mut)}
+.panel h3{font-size:19px;margin:0 0 6px}
+.keys{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 18px;padding:0;list-style:none}
+.keys li{display:flex;align-items:center;gap:8px}
+kbd{font-family:'Chakra Petch',sans-serif;background:#2a1f57;border-radius:6px;padding:2px 8px;box-shadow:inset 0 -2px #0006;font-size:14px}
+.touch{display:none}@media (pointer:coarse){.keys.k{display:none}.touch{display:block}}
+.steps{margin:0 0 18px;padding-left:1.3em}.steps li{margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.7fr);gap:14px;padding:12px 0;border-top:1px solid #ffffff1a}
+.row h3{display:flex;align-items:center;gap:10px;margin:0}
+.row h3 i{width:12px;height:12px;border-radius:50%;flex:none}
+.row .src{color:var(--mut);font-size:14.5px}
+.ov .panel .row p{margin:0}
+.row.hd{color:var(--mut);font-size:13px;border-top:0;padding-bottom:2px}
+@container (max-width:700px){.row{grid-template-columns:1fr;gap:4px}.row.hd{display:none}}
+.score{display:flex;flex-direction:column;gap:9px}
+.score div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px}
+.score span{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--y))}
+.score b{font-family:'Chakra Petch',sans-serif;text-align:end}
+.set{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid #ffffff1a}
+.set:first-child{border-top:0}
+.set small{display:block;color:var(--mut);font-size:13px}
+.seg{display:flex;background:#ffffff12;border-radius:999px;padding:3px}
+.seg button{background:none;border:0;color:var(--mut);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600}
+.seg button.on{background:var(--acc);color:#fff}
+.danger{background:#ff3b5c22;color:#ff8da0;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600}
+</style>
+
 <div id="stage">
   <canvas id="cv" aria-label="Màn hình game đua xe"></canvas>
   <div class="hud tl"><b id="hLap">VÒNG 1/3</b><span id="hTime">0:00.0</span><span id="hBest">Vòng nhanh nhất: —</span><span id="hScene"></span></div>
@@ -120,28 +142,96 @@ body.play .ov{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-
   </div>
   <div id="msgs"></div>
   <div id="count"></div>
-  <button id="mute" aria-label="Bật/tắt âm thanh">🔊</button>
-  <button id="pz" aria-label="Tạm dừng">II</button>
+  <button id="pz" class="rb" aria-label="Tạm dừng">II</button>
+  <button id="mute" class="rb" aria-label="Bật/tắt âm thanh">🔊</button>
   <div id="pad" aria-label="Bảng điều khiển cảm ứng">
     <div class="g lf"><button data-k="brake" class="sm">PHANH</button><div class="ln"><button data-k="left" class="big" aria-label="Rẽ trái">◀</button><button data-k="right" class="big" aria-label="Rẽ phải">▶</button></div></div>
     <div class="g rt"><div class="ln"><button class="c" data-c="0" style="background:#ff3b5c;color:#ff3b5c" aria-label="Màu đỏ"></button><button class="c" data-c="1" style="background:#2ec5ff;color:#2ec5ff" aria-label="Màu lam"></button><button class="c" data-c="2" style="background:#ffd23f;color:#ffd23f" aria-label="Màu vàng"></button></div><div class="ln"><button data-k="drift" class="big">DRIFT</button><button data-k="nitro" class="big">NITRO</button></div></div>
   </div>
+
   <div class="ov on" id="menu"><div>
-    <h2>SẮC TỐC</h2>
-    <p class="keep">Đua 3 vòng qua hoàng hôn, đêm neon và bình minh. Chỉ xe <b>cùng màu</b> mới lao qua cổng mà không bị khựng.</p>
-    <div class="rules">
-      <span class="k"><i style="background:var(--r)"></i>Đổi màu: phím 1 · 2 · 3</span>
-      <span class="k"><i style="background:#fff"></i>Drift: giữ Space khi rẽ</span>
-      <span class="k"><i style="background:var(--acc)"></i>Nitro: Shift hoặc ↑</span>
-      <span class="t"><i style="background:var(--r)"></i>Chạm nút màu để đổi màu</span>
-      <span class="t"><i style="background:#fff"></i>Giữ DRIFT khi đang rẽ</span>
-      <span class="t"><i style="background:var(--acc)"></i>Giữ NITRO để tăng tốc</span>
-      <span><i style="background:#bfe9ff"></i>Vượt bóng ma vòng trước</span>
-    </div>
-    <button class="go" id="start">Bắt đầu đua</button>
-    <p id="bestTxt"></p>
+    <div class="logo"><h1>SẮC TỐC</h1><span>Chroma Drift</span></div>
+    <p>Đổi màu xe để lao qua cổng cùng màu, drift nạp nitro và đánh bại bóng ma của chính bạn.</p>
+    <nav class="mlist" aria-label="Menu chính">
+      <button class="go" id="start">Bắt đầu đua</button>
+      <button class="mi" data-open="help">Hướng dẫn</button>
+      <button class="mi" data-open="settings">Cài đặt</button>
+    </nav>
+    <div class="rec"><div><small>Kỷ lục điểm</small><b id="mBest">—</b></div><div><small>Vòng nhanh nhất</small><b id="mLap">—</b></div><div><small>Số lần đua</small><b id="mRuns">0</b></div></div>
   </div></div>
-  <div class="ov" id="pause"><div><h2>Tạm dừng</h2><p class="keep">Nhấn P hoặc nút bên dưới để chạy tiếp.</p><button class="go" id="resume">Chạy tiếp</button> <button class="go alt" id="quit">Về menu</button></div></div>
+
+  <div class="ov" id="help"><div class="panel">
+    <div class="ph"><button class="back" data-back>← Quay lại</button><h2>Hướng dẫn</h2></div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="t1" role="tab">Cách chơi</button>
+      <button class="tab" data-tab="t2" role="tab">Cơ chế độc đáo</button>
+      <button class="tab" data-tab="t3" role="tab">Tính điểm</button>
+      <button class="tab" data-tab="t4" role="tab">Cài lên điện thoại</button>
+    </div>
+    <div class="pb">
+      <section class="tp on" id="t1">
+        <p class="lead">Đua 3 vòng qua hoàng hôn, đêm neon và bình minh. Xe tự tăng ga, việc của bạn là lái, chọn màu và quyết định lúc nào drift, lúc nào xả nitro.</p>
+        <h3>Điều khiển</h3>
+        <p class="touch">Tay trái giữ ◀ ▶ để lái (PHANH ở phía trên). Tay phải chạm nút màu để đổi màu, giữ DRIFT khi đang rẽ và giữ NITRO để tăng tốc. Có thể đổi bên nút trong Cài đặt. Xoay dọc hay ngang đều chơi được.</p>
+        <ul class="keys k">
+          <li><kbd>←</kbd><kbd>→</kbd> hoặc <kbd>A</kbd><kbd>D</kbd> lái</li>
+          <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> hoặc <kbd>Q</kbd><kbd>E</kbd> đổi màu</li>
+          <li><kbd>Space</kbd> giữ để drift</li>
+          <li><kbd>Shift</kbd> / <kbd>↑</kbd> nitro</li>
+          <li><kbd>↓</kbd> phanh</li>
+          <li><kbd>P</kbd> / <kbd>Esc</kbd> tạm dừng</li>
+        </ul>
+        <h3>Luật chơi</h3>
+        <ol class="steps">
+          <li>Cổng màu xuất hiện trên đường. Xe <b>cùng màu</b> lao qua được combo và nitro; khác màu thì bị khựng tốc.</li>
+          <li>Cổng chia đôi hai màu: chọn làn đúng màu xe, hoặc đổi màu thật nhanh.</li>
+          <li>Đi ra ngoài lề làm xe chậm hẳn; đâm xe khác làm mất combo.</li>
+          <li>Từ vòng 2, bóng ma của vòng trước chạy cùng bạn. Vượt nó để lấy thưởng.</li>
+        </ol>
+      </section>
+      <section class="tp" id="t2">
+        <p class="lead">Mỗi cơ chế lấy cảm hứng từ một dòng game đã được thị trường kiểm chứng, rồi được nối với nhau để cơ chế này nuôi cơ chế kia.</p>
+        <div class="row hd"><span>Cơ chế</span><span>Cảm hứng từ</span><span>Cải tiến trong Sắc Tốc</span></div>
+        <div class="row"><h3><i style="background:var(--r)"></i>Cổng đổi màu</h3><span class="src">Game giải đố đổi màu, đổi cực</span><p>Đưa vào game đua: cổng có thể chia đôi hai màu, phải chọn làn hoặc đổi màu trong tích tắc. Đúng màu được combo và nitro, sai màu bị khựng tốc.</p></div>
+        <div class="row"><h3><i style="background:#fff"></i>Drift nạp năng lượng</h3><span class="src">Mario Kart, Need for Speed</span><p>Drift 3 cấp (lam, cam, tím). Nhả drift đúng lúc được tăng tốc ngắn và đổ thêm nitro.</p></div>
+        <div class="row"><h3><i style="background:var(--acc)"></i>Vượt sát</h3><span class="src">Burnout</span><p>Lướt sát xe khác mà không chạm được +150 điểm và nitro. Chơi liều được thưởng, chạm xe thì mất combo.</p></div>
+        <div class="row"><h3><i style="background:#bfe9ff"></i>Bóng ma của chính bạn</h3><span class="src">Trackmania, time trial</span><p>Bóng ma là đối thủ trên đường: vượt bóng ma vòng trước được +300 và nitro, buộc bạn chạy mỗi vòng tốt hơn.</p></div>
+        <div class="row"><h3><i style="background:var(--y)"></i>Cảnh đổi theo vòng</h3><span class="src">OutRun</span><p>Vòng 1 hoàng hôn, vòng 2 đêm neon, vòng 3 bình minh. Cùng một đường đua nhưng mỗi vòng một cảm giác.</p></div>
+      </section>
+      <section class="tp" id="t3">
+        <p class="lead">Điểm cổng tăng theo combo, nên giữ chuỗi đúng màu là cách ghi điểm nhanh nhất.</p>
+        <div class="score">
+          <div><em>Cổng đúng màu</em><span style="width:100%"></span><b>100 × combo</b></div>
+          <div><em>Drift cấp 3</em><span style="width:100%"></span><b>+540</b></div>
+          <div><em>Vượt bóng ma</em><span style="width:60%"></span><b>+300</b></div>
+          <div><em>Vượt sát</em><span style="width:30%"></span><b>+150</b></div>
+          <div><em>Thưởng thời gian</em><span style="width:80%"></span><b>40/giây</b></div>
+        </div>
+        <p class="lead" style="margin-top:14px">Thưởng thời gian tính cho mỗi giây bạn về đích sớm hơn 3 phút 30 giây.</p>
+      </section>
+      <section class="tp" id="t4">
+        <h3>Android (Chrome)</h3>
+        <ol class="steps"><li>Mở trang game bằng Chrome.</li><li>Bấm menu ⋮ ở góc trên.</li><li>Chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".</li></ol>
+        <h3>iPhone, iPad (Safari)</h3>
+        <ol class="steps"><li>Mở trang game bằng Safari.</li><li>Bấm nút Chia sẻ.</li><li>Chọn "Thêm vào MH chính".</li></ol>
+        <p class="lead">Sau khi cài, game mở toàn màn hình như ứng dụng và chơi được cả khi không có mạng (sau lần mở đầu tiên).</p>
+      </section>
+    </div>
+  </div></div>
+
+  <div class="ov" id="settings"><div class="panel narrow">
+    <div class="ph"><button class="back" data-back>← Quay lại</button><h2>Cài đặt</h2></div>
+    <div class="pb">
+      <div class="set"><div>Âm thanh<small>Tiếng động cơ và hiệu ứng</small></div><div class="seg" data-set="sound"><button data-v="on">Bật</button><button data-v="off">Tắt</button></div></div>
+      <div class="set"><div>Đồ họa<small>Tiết kiệm pin giảm độ nét và tầm nhìn</small></div><div class="seg" data-set="gfx"><button data-v="hi">Đẹp</button><button data-v="lo">Tiết kiệm pin</button></div></div>
+      <div class="set"><div>Nút lái cảm ứng<small>Đặt nút ◀ ▶ bên tay nào</small></div><div class="seg" data-set="hand"><button data-v="left">Bên trái</button><button data-v="right">Bên phải</button></div></div>
+      <div class="set"><div>Kỷ lục<small>Xoá điểm cao, vòng nhanh nhất và số lần đua</small></div><button class="danger" id="reset">Xoá kỷ lục</button></div>
+    </div>
+  </div></div>
+
+  <div class="ov" id="pause"><div><h2>Tạm dừng</h2>
+    <nav class="mlist"><button class="go" id="resume">Chạy tiếp</button><button class="mi" data-open="help">Hướng dẫn</button><button class="mi" data-open="settings">Cài đặt</button><button class="mi" id="quit">Về menu</button></nav>
+  </div></div>
   <div class="ov" id="done"><div>
     <h2 id="dTitle">VỀ ĐÍCH!</h2>
     <div class="stats">
@@ -150,84 +240,26 @@ body.play .ov{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-
       <div><small>Vòng nhanh nhất</small><b id="dLap">0</b></div>
       <div><small>Combo cao nhất</small><b id="dCombo">0</b></div>
     </div>
-    <p class="keep" id="dNote"></p>
-    <button class="go" id="again">Đua lại</button> <button class="go alt" id="quit2">Về menu</button>
+    <p id="dNote"></p>
+    <div class="btns"><button class="go" id="again">Đua lại</button><button class="mi" id="quit2">Về menu</button></div>
   </div></div>
 </div>
-</div></section>
-
-
-<style>
-.info{padding:30px 0 10px;background:var(--bg2)}
-.info h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
-.info .lead{color:var(--mut);margin:0 0 18px;max-width:70ch}
-.keys{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 26px;padding:0;list-style:none}
-.keys li{display:flex;align-items:center;gap:8px}
-kbd{font-family:'Chakra Petch',sans-serif;background:#2a1f57;border-radius:6px;padding:2px 8px;box-shadow:inset 0 -2px #0006;font-size:14px}
-.mech{display:flex;flex-direction:column;gap:2px;margin-bottom:26px}
-.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.6fr);gap:14px;padding:14px 0;border-top:1px solid #ffffff1a}
-.row h3{font-size:20px;display:flex;align-items:center;gap:10px}
-.row h3 i{width:12px;height:12px;border-radius:50%;flex:none}
-.row .src{color:var(--mut);font-size:15px}
-.row p{margin:0}
-.row.hd{color:var(--mut);font-size:13px;border-top:0;padding-bottom:4px}
-@media (pointer:coarse){.info ul.keys{display:none}.info .touch{display:block}}
-.info .touch{display:none;margin:0 0 26px}
-@media (max-width:700px){.row{grid-template-columns:1fr;gap:4px}.row.hd{display:none}}
-.score{display:flex;flex-direction:column;gap:8px;max-width:760px;margin-bottom:30px}
-.score div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
-.score span{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--acc),var(--y))}
-.score b{font-family:'Chakra Petch',sans-serif;text-align:end}
-footer{padding:20px 0 34px;color:var(--mut);font-size:14px;background:var(--bg2)}
-</style>
-<section class="info"><div class="wrap">
-  <h2>Cách chơi</h2>
-  <p class="lead">Xe tự tăng ga. Việc của bạn là lái, chọn màu và quyết định lúc nào drift, lúc nào xả nitro.</p>
-  <p class="touch">Trên điện thoại: tay trái giữ ◀ ▶ để lái, tay phải chạm nút màu, giữ DRIFT khi đang rẽ và giữ NITRO để tăng tốc. Game tự chuyển sang toàn màn hình khi bắt đầu đua; xoay dọc hay ngang đều chơi được.</p>
-  <ul class="keys">
-    <li><kbd>←</kbd><kbd>→</kbd> hoặc <kbd>A</kbd><kbd>D</kbd> lái</li>
-    <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> hoặc <kbd>Q</kbd><kbd>E</kbd> đổi màu</li>
-    <li><kbd>Space</kbd> giữ để drift</li>
-    <li><kbd>Shift</kbd> / <kbd>↑</kbd> nitro</li>
-    <li><kbd>↓</kbd> phanh</li>
-    <li><kbd>P</kbd> tạm dừng</li>
-  </ul>
-
-  <h2>Điểm mới lạ: ghép 5 cơ chế hay nhất vào một vòng lặp</h2>
-  <p class="lead">Mỗi cơ chế lấy cảm hứng từ một dòng game đã được thị trường kiểm chứng, sau đó được nối với nhau để cơ chế này nuôi cơ chế kia.</p>
-  <div class="mech">
-    <div class="row hd"><span>Cơ chế</span><span>Cảm hứng từ</span><span>Cải tiến trong Sắc Tốc</span></div>
-    <div class="row"><h3><i style="background:var(--r)"></i>Cổng đổi màu</h3><span class="src">Game giải đố đổi màu, đổi cực</span><p>Lần đầu đưa vào game đua: cổng có thể chia đôi hai màu, bạn phải chọn làn hoặc đổi màu trong tích tắc. Đúng màu được combo và nitro, sai màu bị khựng tốc.</p></div>
-    <div class="row"><h3><i style="background:#fff"></i>Drift nạp năng lượng</h3><span class="src">Mario Kart, Need for Speed</span><p>Drift 3 cấp (lam, cam, tím). Nhả drift đúng lúc được tăng tốc ngắn và đổ thêm nitro, vừa trúng cổng vừa ôm cua.</p></div>
-    <div class="row"><h3><i style="background:var(--acc)"></i>Vượt sát</h3><span class="src">Burnout</span><p>Lướt qua sát xe khác mà không chạm được +150 điểm và nitro. Chơi liều được thưởng, chạm xe thì mất combo.</p></div>
-    <div class="row"><h3><i style="background:#bfe9ff"></i>Bóng ma của chính bạn</h3><span class="src">Trackmania, time trial</span><p>Bóng ma không chỉ để so giờ: nó là đối thủ trên đường. Vượt bóng ma vòng trước được +300 và nitro, buộc bạn chạy mỗi vòng tốt hơn vòng trước.</p></div>
-    <div class="row"><h3><i style="background:var(--y)"></i>Cảnh đổi theo vòng</h3><span class="src">OutRun</span><p>Vòng 1 hoàng hôn, vòng 2 đêm neon, vòng 3 bình minh. Cùng một đường đua nhưng mỗi vòng có cảm giác khác.</p></div>
-  </div>
-
-  <h2>Nguồn điểm</h2>
-  <p class="lead">Điểm cổng tăng theo combo, nên giữ chuỗi đúng màu là cách ghi điểm nhanh nhất.</p>
-  <div class="score">
-    <div><em>Cổng đúng màu</em><span style="width:100%"></span><b>100 × combo</b></div>
-    <div><em>Vượt bóng ma</em><span style="width:60%"></span><b>+300</b></div>
-    <div><em>Drift cấp 3</em><span style="width:100%"></span><b>+540</b></div>
-    <div><em>Vượt sát</em><span style="width:30%"></span><b>+150</b></div>
-    <div><em>Thưởng thời gian</em><span style="width:80%"></span><b>40/giây</b></div>
-  </div>
-</div></section>
-<footer><div class="wrap">Sắc Tốc là bản demo chạy trên trình duyệt, đồ họa vẽ hoàn toàn bằng code. Kỷ lục điểm được lưu trên máy của bạn.</div></footer>
 
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 let W=960,H=540,dpr=1,HZ=270,HY=270;
 const coarse=matchMedia('(pointer:coarse)').matches;
-function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,coarse?1.5:2);
+const SET={sound:'on',gfx:coarse?'lo':'hi',hand:'left'};
+try{Object.assign(SET,JSON.parse(localStorage.getItem('sactoc-set')||'{}'))}catch(e){}
+const saveSet=()=>{try{localStorage.setItem('sactoc-set',JSON.stringify(SET))}catch(e){}};
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,SET.gfx==='lo'?1:coarse?1.5:2);
  const px=r.width*r.height*dpr*dpr;if(px>1.6e6)dpr*=Math.sqrt(1.6e6/px);
  W=Math.max(320,Math.round(r.width*dpr));H=Math.max(180,Math.round(r.height*dpr));cv.width=W;cv.height=H;
  if(H>W*.8){HY=W*.5;HZ=H*.68-HY;}else{HY=H/2;HZ=H/2;}}
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();
 
-const SEG=200,RW=2000,DRAW=170,CAMH=1000,LAPS=3;
+const SEG=200,RW=2000,CAMH=1000,LAPS=3;let DRAW=SET.gfx==='lo'?120:170;
 const camDepth=1/Math.tan(50*Math.PI/180);
 const playerZ=CAMH*camDepth;
 const MAXS=SEG*60,ACC=MAXS/4.5,BRAKE=MAXS*0.9,OFFDEC=MAXS/2,OFFMAX=MAXS/4,CENT=0.3;
@@ -277,7 +309,7 @@ const K={};
 let state='menu',count=0,pos=0,playerX=0,speed=0,nitro=0,driftOn=false,driftDir=0,driftCharge=0,boostT=0,color=0;
 let score=0,combo=0,maxCombo=0,lap=1,lapTime=0,total=0,bestLap=0,lapTimes=[],nitroOn=false,steerNow=0;
 let ghost=null,rec=[],recT=0,gIdx=0,gPos=-1,gX=0,gPrev=0,shake=0,hitFlash=0,bgOff=0,attractT=0;
-let best=0;try{best=+localStorage.getItem('sactoc-best')||0}catch(e){}
+let best=0,recLap=0,runs=0;try{best=+localStorage.getItem('sactoc-best')||0;recLap=+localStorage.getItem('sactoc-lap')||0;runs=+localStorage.getItem('sactoc-runs')||0}catch(e){}
 const parts=[];
 const stars=Array.from({length:90},(_,i)=>[hash(i+1),hash(i+77)*.5,hash(i+300)]);
 
@@ -315,7 +347,8 @@ let lastCount=4;
 
 function finish(){state='done';
  const bonus=Math.max(0,Math.round((LAPS*70-total)*40));score+=bonus;
- const nb=score>best;if(nb){best=score;try{localStorage.setItem('sactoc-best',best)}catch(e){}}
+ const nb=score>best;if(nb)best=score;runs++;if(bestLap&&(!recLap||bestLap<recLap))recLap=bestLap;
+ try{localStorage.setItem('sactoc-best',best);localStorage.setItem('sactoc-lap',recLap);localStorage.setItem('sactoc-runs',runs)}catch(e){}
  document.getElementById('dTitle').textContent=nb?'KỶ LỤC MỚI!':'VỀ ĐÍCH!';
  document.getElementById('dScore').textContent=score.toLocaleString('vi-VN');
  document.getElementById('dTime').textContent=fmt(total);
@@ -324,8 +357,10 @@ function finish(){state='done';
  document.getElementById('dNote').textContent='Thưởng thời gian +'+bonus.toLocaleString('vi-VN')+' · Kỷ lục của bạn: '+best.toLocaleString('vi-VN');
  show('done');beep(880,.3,'triangle',.06);}
 
-const ovs={menu:document.getElementById('menu'),pause:document.getElementById('pause'),done:document.getElementById('done')};
-function show(id){for(const k in ovs)ovs[k].classList.toggle('on',k===id);if(id==='menu')document.getElementById('bestTxt').textContent=best?'Kỷ lục: '+best.toLocaleString('vi-VN')+' điểm':'';}
+const ovs={};for(const k of['menu','pause','done','help','settings'])ovs[k]=document.getElementById(k);
+let curOv='menu',backTo='menu';
+function show(id){curOv=id;for(const k in ovs)ovs[k].classList.toggle('on',k===id);
+ if(id==='menu'){document.getElementById('mBest').textContent=best?best.toLocaleString('vi-VN'):'—';document.getElementById('mLap').textContent=recLap?fmt(recLap):'—';document.getElementById('mRuns').textContent=runs;}}
 show('menu');
 
 /* ---------- Cập nhật ---------- */
@@ -405,13 +440,13 @@ function drawBg(th,pY){
 
 function drawSeg(s,th,n){
  const a=s.p1.screen,b=s.p2.screen,alt=Math.floor(s.i/3)%2;
- ctx.fillStyle=th.grass[alt];ctx.fillRect(0,b.y,W,a.y-b.y+1);
+ ctx.fillStyle=th.grass[alt];ctx.fillRect(0,b.y,W,a.y-b.y);
  const r1=a.w/6,r2=b.w/6;
  poly(a.x-a.w-r1,a.y,a.x-a.w,a.y,b.x-b.w,b.y,b.x-b.w-r2,b.y,th.rumble[alt]);
  poly(a.x+a.w+r1,a.y,a.x+a.w,a.y,b.x+b.w,b.y,b.x+b.w+r2,b.y,th.rumble[alt]);
  poly(a.x-a.w,a.y,a.x+a.w,a.y,b.x+b.w,b.y,b.x-b.w,b.y,s.i<3?(s.i%2?'#111':'#f4f4f4'):th.road[alt]);
  if(!alt&&s.i>=3){const l1=a.w/32,l2=b.w/32;for(let k=1;k<3;k++){const x1=a.x-a.w+2*a.w*k/3,x2=b.x-b.w+2*b.w*k/3;poly(x1-l1/2,a.y,x1+l1/2,a.y,x2+l2/2,b.y,x2-l2/2,b.y,th.lane);}}
- const f=1-Math.exp(-Math.pow(n/DRAW,2)*3);if(f>.02){ctx.globalAlpha=f;ctx.fillStyle=th.fog;ctx.fillRect(0,b.y,W,a.y-b.y+1);ctx.globalAlpha=1;}
+ const f=1-Math.exp(-Math.pow(n/DRAW,2)*3);if(f>.02){ctx.globalAlpha=f;ctx.fillStyle=th.fog;ctx.fillRect(0,b.y,W,a.y-b.y);ctx.globalAlpha=1;}
 }
 
 function drawCar(x,y,w,col,a=1,tilt=0,glow=null){
@@ -509,11 +544,12 @@ requestAnimationFrame(frame);
 /* ---------- Điều khiển ---------- */
 const KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brake',KeyS:'brake',Space:'drift',ShiftLeft:'nitro',ShiftRight:'nitro',KeyN:'nitro',ArrowUp:'nitro',KeyW:'nitro'};
 addEventListener('keydown',e=>{
+ if(e.code==='Escape'&&(curOv==='help'||curOv==='settings')){show(backTo);return;}
  const playing=state==='race'||state==='count';
  if(KM[e.code]&&playing){K[KM[e.code]]=true;e.preventDefault();}
  if(state==='race'){if(e.code==='Digit1')setColor(0);if(e.code==='Digit2')setColor(1);if(e.code==='Digit3')setColor(2);if(e.code==='KeyQ')setColor(color-1);if(e.code==='KeyE')setColor(color+1);}
  if((e.code==='KeyP'||e.code==='Escape')&&(state==='race'||state==='pause'))togglePause();
- if(e.code==='Enter'&&(state==='menu'||state==='done'))startRace();
+ if(e.code==='Enter'&&(curOv==='menu'||curOv==='done')&&!(e.target instanceof HTMLButtonElement))startRace();
 });
 addEventListener('keyup',e=>{if(KM[e.code]){K[KM[e.code]]=false;}});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;if(state==='race')togglePause();});
@@ -524,10 +560,9 @@ document.querySelectorAll('#pad [data-k]').forEach(b=>{const k=b.dataset.k;
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);});
 document.querySelectorAll('#pad [data-c]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();if(state==='race')setColor(+b.dataset.c);}));
 const standalone=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
-if(standalone)document.body.classList.add('play');
-function enterPlay(){if(!coarse||standalone)return;document.body.classList.add('play');
+function enterPlay(){if(!coarse||standalone)return;
  try{const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;if(rq){const p=rq.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
-function exitPlay(){if(standalone)return;document.body.classList.remove('play');
+function exitPlay(){if(standalone)return;
  try{if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
 function toMenu(){state='menu';show('menu');exitPlay();}
 $('start').addEventListener('click',()=>{enterPlay();startRace();});$('again').addEventListener('click',()=>{enterPlay();startRace();});
@@ -536,7 +571,16 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='r
 $('stage').addEventListener('contextmenu',e=>e.preventDefault());
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 $('pz').addEventListener('click',()=>{if(state==='race'||state==='pause')togglePause();});
-$('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';});
+function applySet(){muted=SET.sound==='off';$('mute').textContent=muted?'🔇':'🔊';document.body.classList.toggle('swap',SET.hand==='right');DRAW=SET.gfx==='lo'?120:170;resize();
+ document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',SET[g.dataset.set]===b.dataset.v)));}
+$('mute').addEventListener('click',()=>{SET.sound=muted?'on':'off';saveSet();applySet();});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{SET[b.parentElement.dataset.set]=b.dataset.v;saveSet();applySet();}));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{backTo=curOv;show(b.dataset.open);}));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(backTo)));
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.tp').forEach(p=>p.classList.toggle('on',p.id===t.dataset.tab));t.closest('.panel').querySelector('.pb').scrollTop=0;}));
+let resetArm=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(Date.now()-resetArm>3000){resetArm=Date.now();b.textContent='Bấm lần nữa để xoá';setTimeout(()=>b.textContent='Xoá kỷ lục',3000);return;}
+ best=0;recLap=0;runs=0;try{localStorage.removeItem('sactoc-best');localStorage.removeItem('sactoc-lap');localStorage.removeItem('sactoc-runs')}catch(e){}b.textContent='Đã xoá';resetArm=0;});
+applySet();
 document.querySelectorAll('#pad .c').forEach(b=>b.classList.toggle('sel',+b.dataset.c===0));
 
 const hot=window.claude&&window.claude.hot;
